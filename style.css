@@ -1,0 +1,305 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+/* Установка Flexbox для прикрепления footer к низу экрана */
+body { 
+    font-family:'Roboto', sans-serif; 
+    background-color: #f4f7f6; 
+    color: #2c3e50; 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    line-height: 1.6; /* Улучшение читаемости всего текста */
+}
+
+header {
+    background-color: #34495e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: #ecf0f1;
+    font-size: 2.5em;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: initial;
+    background: none;
+}
+
+header p {
+    font-size: 1em;
+    margin: 5px 0 0;
+    opacity: 0.9;
+}
+
+main {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+    flex-grow: 1; /* Занимает все доступное пространство */
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #6a9c78; /* Зеленый цвет для кнопок управления */
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    font-size: 0.95em;
+}
+
+.controls button:hover {
+    background-color: #4a7c59;
+}
+
+.search-container {
+    margin-left: auto;
+}
+
+#searchInput {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 250px;
+}
+
+/* Секции контента */
+section {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+section h2 {
+    color: #4a7c59;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* --- НОВЫЙ ДИЗАЙН ЭЛЕМЕНТОВ СПИСКА (ticket-item) --- */
+.ticket-item {
+    padding: 15px;
+    margin-bottom: 12px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    font-size: 1.05em;
+}
+
+.ticket-item:hover {
+    background-color: #ecf0f1;
+    border-color: #6a9c78;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px); /* Небольшая анимация при наведении */
+}
+
+.ticket-item strong {
+    color: #34495e; /* Цвет для номера билета */
+    margin-right: 5px;
+}
+
+/* --- СТИЛИ ДЛЯ ДЕТАЛЬНОГО ОТВЕТА --- */
+#ticketDetailContent p {
+    margin-bottom: 15px;
+    line-height: 1.7; /* Улучшенное расстояние между строками */
+}
+
+#ticketDetailContent strong {
+    color: #c0392b; 
+}
+
+.key-terms {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #ccc;
+    font-style: italic;
+}
+
+/* --- Режим Теста --- */
+
+.quiz-question-container {
+    background-color: #ecf0f1;
+    border-left: 5px solid #6a9c78;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.quiz-question-container h3 {
+    margin-top: 0;
+    cursor: pointer;
+    color: #2c3e50;
+}
+
+.quiz-options {
+    margin-top: 15px;
+    padding-left: 0;
+    list-style: none;
+}
+
+.quiz-options li {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.quiz-options li:hover {
+    background-color: #f0f0f0;
+    border-color: #6a9c78;
+}
+
+.quiz-options li.correct {
+    background-color: #e6ffe6;
+    border: 1px solid #6a9c78;
+    font-weight: bold;
+}
+
+.quiz-options li.incorrect {
+    background-color: #ffe6e6;
+    border: 1px solid #c0392b;
+}
+
+#quizResult {
+    padding: 15px;
+    margin-top: 20px;
+    border-left: 5px solid #c0392b;
+    background-color: #fcfcfc;
+    border-radius: 5px;
+}
+
+/* --- СТИЛИ СВОБОДНОГО ОТВЕТА (freeResponseSection) --- */
+#freeResponseSection {
+    background-color: #ecf0f1; 
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.fr-topic-display {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #c0392b; 
+    margin: 15px 0;
+    padding: 15px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-left: 4px solid #c0392b; /* Акцентная полоса */
+    border-radius: 6px;
+    line-height: 1.5; /* Улучшенное расстояние между строками */
+}
+
+#frUserAnswer {
+    width: 100%;
+    min-height: 250px;
+    padding: 15px;
+    margin: 15px 0;
+    border: 2px solid #6a9c78; 
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+    resize: vertical;
+    line-height: 1.6; /* Улучшенное расстояние между строками для набора текста */
+}
+
+#frUserAnswer:disabled {
+    background-color: #f7f7f7;
+    border-color: #ccc;
+}
+
+#frCheckButton {
+    background-color: #c0392b; 
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#frCheckButton:hover:enabled {
+    background-color: #a43026;
+}
+#frCheckButton:disabled {
+    background-color: #aaa;
+    cursor: default;
+}
+
+#frResults {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 4px;
+    background-color: #fff;
+    border-left: 5px solid #c0392b; 
+}
+
+#frResults h4 {
+    color: #2c3e50;
+    margin-top: 10px;
+}
+
+#frResults ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 5px;
+}
+
+#frResults li {
+    padding: 5px 0;
+}
+
+.keyword-found {
+    color: #27ae60; 
+    font-weight: bold;
+}
+
+.keyword-missing {
+    color: #e74c3c; 
+}
+
+.keyword-context {
+    font-size: 0.95em;
+    color: #7f8c8d;
+    padding-top: 5px;
+}
+
+/* Стили для кнопки "Смотреть полный эталонный ответ" */
+#frResults .back-button {
+    background-color: #6a9c78;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    display: inline-block;
+}
+#frResults .back-button:hover {
+    background-color: #4a7c59;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    background-color: #34495e;
+    color: #ecf0f1;
+    font-size: 0.9em;
+}

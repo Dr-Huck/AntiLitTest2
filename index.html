@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Античная Литература: Билеты (34)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>🏛️ Античная Литература: Билеты и Тесты (34)</h1>
+        <p>Навигация по темам и самопроверка знаний.</p>
+    </header>
+
+    <main>
+        <div class="controls">
+            <button onclick="showSection('list')">Список Билетов</button>
+            <button onclick="showSection('quiz')">Режим Теста</button>
+            <button onclick="showSection('freeResponse')">Свободный Ответ</button>
+            <div class="search-container">
+                <input type="text" id="searchInput" onkeyup="filterTickets()" placeholder="Поиск по темам или ключевым словам...">
+            </div>
+        </div>
+
+        <section id="listSection" class="active">
+            <h2>📜 Список Билетов</h2>
+            <div id="ticketList">
+            </div>
+        </section>
+
+        <section id="detailSection" style="display: none;">
+            <button class="back-button" onclick="showSection('list')">← Назад к списку</button>
+            <div id="ticketDetailContent">
+            </div>
+        </section>
+        
+        <section id="quizSection" style="display: none;">
+            <h2>📝 Режим Самопроверки</h2>
+            <div id="quizContainer">
+                <p class="quiz-instruction">Выберите вопрос, чтобы увидеть ответ и проверить себя.</p>
+            </div>
+            <div id="quizResult" style="display: none;">
+            </div>
+        </section>
+
+        <section id="freeResponseSection" style="display: none;">
+            <h2>✍️ Режим Свободного Ответа (Проверка Ключевых Слов)</h2>
+            <p>Нажмите "Случайная Тема", чтобы начать писать развернутый ответ.</p>
+            
+            <div class="fr-controls">
+                <button onclick="getRandomFreeResponseTopic()">Случайная Тема</button>
+                <div class="search-info">
+                    <p>💡 **Совет:** Используйте **Поиск** в разделе **"Список Билетов"** или прокрутите список, чтобы найти нужный номер билета.</p>
+                </div>
+            </div>
+            
+            <div class="fr-content">
+                <div class="topic-box">
+                    <h3>Текущая Тема</h3>
+                    <div id="frCurrentTopic">Сначала выберите тему!</div>
+                </div>
+
+                <div class="fr-answer-area">
+                    <textarea id="frUserAnswer" placeholder="Напишите свой развернутый ответ здесь..."></textarea>
+                    <button id="frCheckButton" onclick="checkFreeResponseAnswer()">Проверить ответ</button>
+                </div>
+
+                <div id="frResults" class="fr-results-box">
+                    <h4>Результаты проверки:</h4>
+                    <div id="frCheckStatus">Нажмите "Случайная Тема" и напишите ответ, чтобы увидеть проверку.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Шпаргалка по Античной Литературе</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
